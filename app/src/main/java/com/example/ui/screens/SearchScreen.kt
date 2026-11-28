@@ -54,9 +54,9 @@ fun SearchScreen(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
-                                .background(Color(0xFF6366F1).copy(alpha = 0.2f), RoundedCornerShape(12.dp))
-                                .border(1.dp, Color(0xFF6366F1).copy(alpha = 0.3f), RoundedCornerShape(12.dp)),
+                                .size(38.dp)
+                                .background(Color(0xFF6366F1).copy(alpha = 0.2f), RoundedCornerShape(14.dp))
+                                .border(1.dp, Color(0xFF6366F1).copy(alpha = 0.35f), RoundedCornerShape(14.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -74,7 +74,7 @@ fun SearchScreen(
                                 color = Color.White
                             )
                             Text(
-                                text = "Live Search Active",
+                                text = "SQL Schema Live Search Active",
                                 fontSize = 10.sp,
                                 color = Color(0xFF94A3B8),
                                 fontWeight = FontWeight.Medium
@@ -116,8 +116,8 @@ fun SearchScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF111827).copy(alpha = 0.7f), RoundedCornerShape(16.dp))
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+                    .background(Color(0xFF111827).copy(alpha = 0.85f), RoundedCornerShape(18.dp))
+                    .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp))
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 contentAlignment = Alignment.CenterStart
             ) {
@@ -137,7 +137,7 @@ fun SearchScreen(
                         onValueChange = { viewModel.setSearchQuery(it) },
                         placeholder = {
                             Text(
-                                "Type name or mobile number...",
+                                "Search name, phone or phone_clean...",
                                 color = Color(0xFF64748B),
                                 fontSize = 13.sp
                             )
@@ -185,15 +185,15 @@ fun SearchScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF111827).copy(alpha = 0.7f), RoundedCornerShape(20.dp))
-                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
+                            .background(Color(0xFF111827).copy(alpha = 0.75f), RoundedCornerShape(22.dp))
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp))
                             .padding(32.dp)
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(56.dp)
-                                .background(Color(0xFF6366F1).copy(alpha = 0.1f), RoundedCornerShape(16.dp))
-                                .border(1.dp, Color(0xFF6366F1).copy(alpha = 0.2f), RoundedCornerShape(16.dp)),
+                                .background(Color(0xFF6366F1).copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                                .border(1.dp, Color(0xFF6366F1).copy(alpha = 0.3f), RoundedCornerShape(16.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -204,13 +204,13 @@ fun SearchScreen(
                             )
                         }
                         Text(
-                            text = "Instant Live Search",
+                            text = "Instant SQL Schema Search",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Text(
-                            text = "Bas typing shuru karein (2 letters minimum), results apne aap screen par aane lagenge.",
+                            text = "Bas typing shuru karein (Name, Phone ya Phone Clean), details ke sath results screen par aane lagenge.",
                             fontSize = 12.sp,
                             color = Color(0xFF94A3B8),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -229,15 +229,15 @@ fun SearchScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF111827).copy(alpha = 0.7f), RoundedCornerShape(20.dp))
-                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
+                            .background(Color(0xFF111827).copy(alpha = 0.75f), RoundedCornerShape(22.dp))
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp))
                             .padding(32.dp)
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(52.dp)
-                                .background(Color(0xFFF43F5E).copy(alpha = 0.1f), RoundedCornerShape(16.dp))
-                                .border(1.dp, Color(0xFFF43F5E).copy(alpha = 0.2f), RoundedCornerShape(16.dp)),
+                                .background(Color(0xFFF43F5E).copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                                .border(1.dp, Color(0xFFF43F5E).copy(alpha = 0.3f), RoundedCornerShape(16.dp)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -275,7 +275,7 @@ fun SearchScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Live Search Results",
+                            text = "SQL Search Results",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF94A3B8)
@@ -347,6 +347,11 @@ fun SearchScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color(0xFF818CF8)
                             )
+                            Text(
+                                text = "Clean: ${contact.phoneClean} | Added: ${contact.createdAt}",
+                                fontSize = 11.sp,
+                                color = Color(0xFF94A3B8)
+                            )
                         }
                         IconButton(onClick = { showActionModal = false }) {
                             Icon(
@@ -365,7 +370,7 @@ fun SearchScreen(
                         Button(
                             onClick = {
                                 val intent = Intent(Intent.ACTION_DIAL).apply {
-                                    data = Uri.parse("tel:${contact.phone}")
+                                    data = Uri.parse("tel:${contact.phoneClean}")
                                 }
                                 context.startActivity(intent)
                                 showActionModal = false
@@ -388,7 +393,7 @@ fun SearchScreen(
                         // WhatsApp Button
                         Button(
                             onClick = {
-                                val cleanPhone = contact.phone.replace(Regex("[^0-9]"), "")
+                                val cleanPhone = contact.phoneClean.replace(Regex("[^0-9]"), "")
                                 val intent = Intent(Intent.ACTION_VIEW).apply {
                                     data = Uri.parse("https://wa.me/91$cleanPhone")
                                 }
@@ -414,7 +419,7 @@ fun SearchScreen(
                     // Share Contact Button
                     Button(
                         onClick = {
-                            val shareText = "Name: ${contact.name}\nPhone: ${contact.phone}"
+                            val shareText = "Name: ${contact.name}\nPhone: ${contact.phone}\nClean: ${contact.phoneClean}"
                             val sendIntent = Intent().apply {
                                 action = Intent.ACTION_SEND
                                 putExtra(Intent.EXTRA_TEXT, shareText)
@@ -455,74 +460,98 @@ fun ContactCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        color = Color(0xFF111827).copy(alpha = 0.7f),
-        shape = RoundedCornerShape(16.dp),
+        color = Color(0xFF111827).copy(alpha = 0.75f),
+        shape = RoundedCornerShape(18.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = contact.name,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Tag,
-                        contentDescription = null,
-                        tint = Color(0xFF64748B),
-                        modifier = Modifier.size(12.dp)
-                    )
                     Text(
-                        text = "ID: #${contact.id}",
-                        fontSize = 11.sp,
-                        color = Color(0xFF64748B),
-                        fontWeight = FontWeight.Medium
+                        text = contact.name,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
                     )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "ID: #${contact.id}",
+                            fontSize = 11.sp,
+                            color = Color(0xFF64748B),
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = "•",
+                            fontSize = 11.sp,
+                            color = Color(0xFF64748B)
+                        )
+                        Text(
+                            text = contact.createdAt,
+                            fontSize = 11.sp,
+                            color = Color(0xFF64748B),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+
+                Surface(
+                    color = Color(0xFF6366F1).copy(alpha = 0.15f),
+                    shape = RoundedCornerShape(12.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6366F1).copy(alpha = 0.3f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Phone,
+                            contentDescription = null,
+                            tint = Color(0xFF818CF8),
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = contact.phone,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF818CF8)
+                        )
+                    }
                 }
             }
 
-            Surface(
-                color = Color(0xFF6366F1).copy(alpha = 0.1f),
-                shape = RoundedCornerShape(12.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6366F1).copy(alpha = 0.3f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Phone,
-                        contentDescription = null,
-                        tint = Color(0xFF818CF8),
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Text(
-                        text = contact.phone,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF818CF8)
-                    )
-                    Icon(
-                        imageVector = Icons.Default.ExpandMore,
-                        contentDescription = null,
-                        tint = Color(0xFF818CF8).copy(alpha = 0.6f),
-                        modifier = Modifier.size(14.dp)
-                    )
-                }
+                Text(
+                    text = "Clean: ${contact.phoneClean}",
+                    fontSize = 11.sp,
+                    color = Color(0xFF94A3B8),
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    text = "Tap for Details",
+                    fontSize = 11.sp,
+                    color = Color(0xFF34D399),
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
     }

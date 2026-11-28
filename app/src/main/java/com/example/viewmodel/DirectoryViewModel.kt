@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DirectoryViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: ContactRepository
@@ -75,13 +78,17 @@ class DirectoryViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun addContact(name: String, phone: String) {
         viewModelScope.launch {
-            repository.insert(ContactEntity(name = name, phone = phone))
+            val phoneClean = phone.replace(Regex("[^0-9]"), "")
+            val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+            val currentTimestamp = dateFormat.format(Date())
+            repository.insert(ContactEntity(name = name, phone = phone, phoneClean = phoneClean, createdAt = currentTimestamp))
         }
     }
 
     fun updateContact(contact: ContactEntity) {
         viewModelScope.launch {
-            repository.update(contact)
+            val phoneClean = contact.phone.replace(Regex("[^0-9]"), "")
+            repository.update(contact.copy(phoneClean = phoneClean))
         }
     }
 
